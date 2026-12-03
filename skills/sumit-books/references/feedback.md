@@ -31,7 +31,7 @@ a placeholder like `<customer>` or `<amount>`. When unsure, leave it out.
    `#`, newlines as `%0A`):
 
 ```
-https://github.com/yefraim85/SUMIT-Books/issues/new?template=skill-feedback.yml&title=<title>&task=<task>&tools=<tools>&what_happened=<what_happened>&what_worked=<what_worked>
+https://github.com/yefraim85/SUMIT-Books/issues/new?template=skill-feedback.yml&title=<title>&task=<task>&tools=<tools>&what_happened=<what_happened>&what_worked=<what_worked>&skill_version=<skill version from SKILL.md>
 ```
 
 - `title`: `[feedback] <task kind> - <one-line problem>`

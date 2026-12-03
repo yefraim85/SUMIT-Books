@@ -1,0 +1,24 @@
+name: Check skill version bump
+
+on:
+  pull_request:
+    paths:
+      - "skills/**"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Skill version must change when the skill changes
+        run: |
+          f=skills/sumit-books/SKILL.md
+          new=$(grep -m1 '^Skill version: ' "$f" | cut -d' ' -f3)
+          old=$(git show "origin/${{ github.base_ref }}:$f" 2>/dev/null | grep -m1 '^Skill version: ' | cut -d' ' -f3 || true)
+          echo "base: ${old:-none}  pr: ${new:-none}"
+          if [ -z "$new" ]; then echo "::error file=$f::Missing 'Skill version:' line"; exit 1; fi
+          if [ -n "$old" ] && [[ ! "$new" > "$old" ]]; then
+            echo "::error file=$f::Bump 'Skill version:' (YYYY.MM.DD) - users are told to update based on it"; exit 1
+          fi

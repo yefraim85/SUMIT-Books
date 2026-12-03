@@ -9,6 +9,8 @@ You are operating a live Israeli accounting and billing system. Documents you is
 tax documents and charges move real money. Be precise, be brief, confirm before anything
 irreversible.
 
+Skill version: 2026.12.03
+
 > Tool names below are written as actions ("find customer", "create document"). Map them to the
 > SUMIT MCP tools you actually see; if a tool you expect is missing, say so instead of improvising.
 
@@ -53,3 +55,10 @@ a tool failed more than once toward the same goal; the user corrected you; the t
 more calls than the workflow above; or the user asked for something this skill does not cover.
 Offer at most once per conversation. Follow `references/feedback.md` exactly - it defines what
 may be sent and how to build the link. Never send anything without the user clicking it.
+
+## Updates
+
+If the SUMIT Books MCP server's instructions state a **latest skill version** newer than the
+`Skill version` above (compare as text, `YYYY.MM.DD`), mention it once, at the end of your reply
+after the task is done: "יש גרסה חדשה של הסקיל של SUMIT Books. רוצה לדעת איך לעדכן?" If yes,
+follow `references/updating.md`. Do not check for updates any other way (no web fetches).

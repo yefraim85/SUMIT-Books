@@ -28,11 +28,13 @@ repeat it anywhere; add the label `contains-pii` so a maintainer can redact it.
    clear factual error in the skill. Prefer editing an existing line over adding new ones; keep
    `SKILL.md` short - details go in `references/`.
 4. For each skill change, add or update a case in `evals/cases.json` that would catch the problem.
-5. If there are no changes worth making, do not open a PR; just label the reviewed issues
+5. If you changed anything under `skills/sumit-books/`, set the `Skill version:` line in
+   `skills/sumit-books/SKILL.md` to today's date (`YYYY.MM.DD`; add `.2`, `.3` if already used today).
+6. If there are no changes worth making, do not open a PR; just label the reviewed issues
    `triaged` and stop.
-6. Otherwise create a branch `feedback/<YYYY-MM-DD>`, commit, and open a PR titled
+7. Otherwise create a branch `feedback/<YYYY-MM-DD>`, commit, and open a PR titled
    `Skill update from feedback (<date>)` with sections:
    - **Changes** - each change, with the issue numbers that motivated it
    - **Server-side suggestions** - grouped, with issue numbers
    - **Skipped** - issue numbers and a short reason
-7. Label every reviewed issue `triaged`. Do not close issues and do not comment on them.
+8. Label every reviewed issue `triaged`. Do not close issues and do not comment on them.
