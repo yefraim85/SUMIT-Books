@@ -10,7 +10,9 @@
 /plugin install sumit-books@sumit-books
 ```
 
-**claude.ai / Claude Desktop:** מורידים את התיקייה `skills/sumit-books`, מכווצים ל-zip ומעלים ב-Settings → Capabilities → Skills.
+כדי לקבל עדכונים אוטומטית: `/plugin` ← Marketplaces ← לבחור את ה-marketplace ← Enable auto-update. (ב-marketplace שאינו של Anthropic זה כבוי כברירת מחדל.) בלי זה, מעדכנים ידנית עם `/plugin marketplace update`.
+
+**claude.ai / Claude Desktop:** מורידים את התיקייה `skills/sumit-books`, מכווצים ל-zip ומעלים ב-Settings → Capabilities → Skills. שם אין עדכון אוטומטי: כל גרסה חדשה מעלים מחדש.
 
 צריך גם את ה-connector של SUMIT Books מחובר ומאומת.
 

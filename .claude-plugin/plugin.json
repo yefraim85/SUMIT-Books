@@ -1,6 +1,5 @@
 {
   "name": "sumit-books",
-  "version": "0.1.0",
   "description": "Use the SUMIT Books MCP efficiently: short tool sequences, token-saving rules, confirmation before irreversible actions, and opt-in feedback.",
   "homepage": "https://github.com/yefraim85/SUMIT-Books",
   "repository": "https://github.com/yefraim85/SUMIT-Books"
