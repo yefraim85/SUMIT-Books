@@ -1,0 +1,13 @@
+{
+  "name": "sumit-books",
+  "owner": {
+    "name": "SUMIT"
+  },
+  "plugins": [
+    {
+      "name": "sumit-books",
+      "source": "./",
+      "description": "Skill for using the SUMIT Books MCP efficiently."
+    }
+  ]
+}

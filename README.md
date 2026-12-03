@@ -1,1 +1,36 @@
-# SUMIT-Books
+# SUMIT-Books: סקיל לשימוש יעיל ב-MCP של SUMIT Books
+
+סקיל ל-Claude שעוזר לעבוד עם ה-MCP של סאמיט: רצפי קריאות קצרים, פחות טוקנים, ואישור לפני כל פעולה בלתי הפיכה (הפקת מסמך, חיוב).
+
+## התקנה
+
+**Claude Code:**
+```
+/plugin marketplace add yefraim85/SUMIT-Books
+/plugin install sumit-books@sumit-books
+```
+
+**claude.ai / Claude Desktop:** מורידים את התיקייה `skills/sumit-books`, מכווצים ל-zip ומעלים ב-Settings → Capabilities → Skills.
+
+צריך גם את ה-connector של SUMIT Books מחובר ומאומת.
+
+## משוב
+
+כשמשהו לא עובד כמו שצריך, Claude יציע לשלוח משוב אנונימי. המשוב נפתח כ-Issue ציבורי ברפו הזה, בלי שמות, סכומים או מספרים מזהים. אפשר גם לפתוח Issue ידנית: [Skill feedback](https://github.com/yefraim85/SUMIT-Books/issues/new?template=skill-feedback.yml).
+
+## מבנה
+
+| נתיב | מה יש שם |
+|---|---|
+| `skills/sumit-books/SKILL.md` | הסקיל: כללים ומפת תהליכים |
+| `skills/sumit-books/references/` | פירוט לפי נושא, נטען רק כשצריך |
+| `.github/ISSUE_TEMPLATE/skill-feedback.yml` | טופס המשוב |
+| `.github/workflows/weekly-feedback-review.yml` | סקירה שבועית של המשוב, פותחת PR לאישור |
+| `maintenance/weekly-feedback-review.md` | ההנחיות ל-Claude בסקירה השבועית |
+| `evals/cases.json` | סט בדיקות לפני מיזוג שינויים |
+
+---
+
+# SUMIT-Books: Claude skill for the SUMIT Books MCP
+
+Install in Claude Code with `/plugin marketplace add yefraim85/SUMIT-Books` then `/plugin install sumit-books@sumit-books`. Feedback is opt-in, anonymized, and lands as public issues here; a weekly job proposes skill updates as pull requests for human review.

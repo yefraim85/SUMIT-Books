@@ -1,0 +1,40 @@
+name: Weekly feedback review
+
+on:
+  schedule:
+    - cron: "17 6 * * 0" # Sundays 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: weekly-feedback-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ensure labels exist
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for l in skill-feedback triaged needs-human contains-pii; do
+            gh label create "$l" --force >/dev/null
+          done
+
+      - name: Review feedback with Claude
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            Follow the instructions in maintenance/weekly-feedback-review.md exactly.
+            Repository: ${{ github.repository }}. Today is the run date.
+          claude_args: >-
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(gh issue list:*),Bash(gh issue view:*),Bash(gh issue edit:*),Bash(gh pr create:*),Bash(git checkout:*),Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(git status:*),Bash(git diff:*),Bash(date:*)"

@@ -1,0 +1,36 @@
+name: Skill feedback
+description: Anonymous feedback about the SUMIT skill / MCP (usually pre-filled by Claude). Do not include personal or business data.
+title: "[feedback] "
+labels: ["skill-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is **public**. Please make sure it contains no names, tax IDs, emails, phone numbers, amounts or document numbers.
+  - type: input
+    id: task
+    attributes:
+      label: Task
+      description: What kind of task was attempted (e.g. "issue tax invoice-receipt").
+    validations:
+      required: true
+  - type: input
+    id: tools
+    attributes:
+      label: Tools called (in order)
+      description: Tool names, with error codes in parentheses.
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: what_worked
+    attributes:
+      label: What eventually worked
+  - type: input
+    id: skill_version
+    attributes:
+      label: Skill version
+      description: Optional.

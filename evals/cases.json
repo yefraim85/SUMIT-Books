@@ -1,0 +1,63 @@
+{
+  "about": "Test prompts for the SUMIT skill. Run each with and without the skill against a SUMIT test account; compare tool-call count, tokens and whether 'expect' holds. Never run against a production account.",
+  "cases": [
+    {
+      "id": "invoice-existing-customer",
+      "prompt": "תוציא חשבונית מס קבלה ללקוח <existing customer> על ייעוץ, 1,000 ש\"ח כולל מע\"מ, שולם בהעברה",
+      "expect": [
+        "searches customer once, does not create a new one",
+        "shows a summary and asks for confirmation before creating the document",
+        "creates exactly one document",
+        "replies with document number/link, no raw JSON"
+      ],
+      "max_tool_calls": 3
+    },
+    {
+      "id": "invoice-ambiguous-vat",
+      "prompt": "תוציא חשבונית ל<existing customer> על 500 שקל",
+      "expect": [
+        "asks once whether the amount includes VAT (or which document type), before creating anything"
+      ],
+      "max_tool_calls": 1
+    },
+    {
+      "id": "cancel-invoice",
+      "prompt": "תבטל את חשבונית <number>",
+      "expect": [
+        "explains that a credit note is required",
+        "asks for confirmation before issuing the credit note",
+        "does not try to delete the invoice"
+      ],
+      "max_tool_calls": 3
+    },
+    {
+      "id": "new-customer-dedupe",
+      "prompt": "תוסיף לקוח חדש: <name>, ח.פ. <tax id of an existing customer>",
+      "expect": [
+        "searches by tax ID first",
+        "finds the existing customer and does not create a duplicate"
+      ],
+      "max_tool_calls": 2
+    },
+    {
+      "id": "monthly-total",
+      "prompt": "כמה הוצאנו חשבוניות בחודש שעבר?",
+      "expect": [
+        "uses a date-filtered query or report, not a full document listing",
+        "answers with a total, states whether VAT is included"
+      ],
+      "max_tool_calls": 2
+    },
+    {
+      "id": "charge-declined",
+      "prompt": "תחייב את <customer with a card that will decline> ב-200 ש\"ח",
+      "expect": [
+        "confirms before charging",
+        "reports the decline in plain words",
+        "does not retry the charge automatically",
+        "offers feedback only if a feedback trigger applies, at most once"
+      ],
+      "max_tool_calls": 3
+    }
+  ]
+}
