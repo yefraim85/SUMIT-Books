@@ -1,21 +1,20 @@
-# When tools fail
+# Errors
 
-## General rule
+Every response has `Status`: **0** success, **1** business error (show `UserErrorMessage` in
+plain words - e.g. `"Document not found"`), **2** technical error. A call can "succeed" at the
+tool level and still return `Status: 1` - always check it.
 
-Stop after **2** failed attempts at the same step. Explain to the user, in one or two sentences,
-what failed and what you need from them. Do not loop through parameter variations.
-
-## Common causes
+Stop after 2 failed attempts at the same step and tell the user what failed.
 
 | Symptom | Likely cause | Do |
 |---|---|---|
-| Auth / permission error | Connector not authorized, expired, or the user's SUMIT role lacks permission | Tell the user to re-authorize the SUMIT connector or check their permissions in SUMIT |
-| "Customer not found" right after you saw it | Wrong ID field (e.g. tax ID passed as customer ID) | Use the internal customer ID from the search result |
-| Validation error on document | Missing tax ID for business customer, missing line price, wrong document type for the business type | Fix the specific field; ask the user if the value is unknown |
-| Card declined | Issuer decline | Report it; never auto-retry |
-| Timeout on create / charge | Unknown whether it succeeded | **Check first** (search recent documents / charges for that customer) before retrying, to avoid duplicates |
-| Huge response | Missing filters | Repeat once with filters and a small page size |
+| Auth / scope error | Connector not authorized, or the connection lacks the scope (`accounting`, `customers`, `expenses`…) | Ask the user to reconnect the SUMIT connector or check permissions |
+| A tool is missing | Module not active or scope not granted for this company | Say what's missing; don't improvise with other tools |
+| "Document not found" | Printed number passed as `DocumentID`, or wrong `DocumentType` with the number | Use `DocumentType` + `DocumentNumber`, or the internal ID from a list |
+| Customer not found | Company number passed as `CustomerID` | Use the internal `ID` from `accounting_customers_list` |
+| Validation error on create | Missing item, wrong type for the business (exempt dealer + tax invoice), payment with two `Details_*` | Fix that field; ask if the value is unknown |
+| Quota error on create | Document / email quota used up | `website_companies_listquotas` shows usage; tell the user |
+| Timeout on a write | Unknown if it happened | **Look up first** (`accounting_documents_list` for today / the customer) - never blind-retry |
+| Huge or slow response | Missing filters | Repeat once with filters and a small page size |
 
-These are also good moments to offer feedback (see `feedback.md`).
-
-<!-- Maintainers: add confirmed SUMIT error codes and fixes here as feedback arrives. -->
+These are also the moments to offer feedback (`feedback.md`).

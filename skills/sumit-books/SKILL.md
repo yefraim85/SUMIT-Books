@@ -1,64 +1,63 @@
 ---
 name: sumit-books
-description: Use whenever the user works with SUMIT Books (סאמיט) through its MCP tools - issuing invoices, receipts or credit notes (חשבונית, קבלה, חשבונית מס קבלה, זיכוי), finding or creating customers, charging cards, standing orders (הוראות קבע), or pulling accounting and billing reports. Gives the shortest correct tool sequences, token-saving rules, confirmation rules for irreversible actions, and an opt-in feedback flow that improves this skill.
+description: Use whenever an accountant or bookkeeper works with SUMIT (סאמיט) through the SUMIT MCP connector - reviewing a client company's documents, open balances and debt reports, income and profit for a period, expenses, cancellations and credit documents, bookkeeping databases and journal batches (SUMIT Books), VAT and reporting settings. Gives exact tool sequences and enum values, rules for keeping clients' data apart, token-saving rules for large result sets, and an opt-in feedback flow.
 ---
 
-# SUMIT Books MCP
+# SUMIT for accountants and bookkeepers
 
-You are operating a live Israeli accounting and billing system. Documents you issue are legal
-tax documents and charges move real money. Be precise, be brief, confirm before anything
-irreversible.
+Skill version: 2026.12.13
 
-Skill version: 2026.12.03
+The user is a professional (רו"ח / מנהל/ת חשבונות). Use professional terminology, skip basic
+explanations, lead with numbers. You may be working on a client's live books: documents you issue
+are legal tax documents and batches post to the books.
 
-> Tool names below are written as actions ("find customer", "create document"). Map them to the
-> SUMIT MCP tools you actually see; if a tool you expect is missing, say so instead of improvising.
+Each MCP connection is authorized for **one company**: the company the connection selects is the
+only company the accounting tools see. Start every session by naming it
+(`website_companies_getdetails` → `Company.Name`, `CompanyType`) and keep it in every answer
+header. Never mix data from different connections or databases in one figure. Check
+`references/product.md` if it's unclear whether Biz, Books or both are active.
 
 ## Golden rules
 
-1. **Confirm before irreversible actions.** Issuing a document, charging a card, creating a
-   standing order, sending a document by email: first show a one-block summary (customer, document
-   type, line items, amounts incl./excl. VAT, currency, send-to) and wait for an explicit "yes".
-   A wrong invoice cannot be deleted - only cancelled with a credit note.
-2. **Never guess identifiers.** Look up customer / item / document IDs; never invent them.
-3. **Reuse what you already found.** Keep IDs from earlier calls in this conversation; do not
-   search for the same customer twice.
-4. **Ask narrow, get narrow.** Always pass filters (date range, customer, status) and a small page
-   size. Never list "all customers" or "all documents" to find one thing.
-5. **Answer from the data you fetched.** Summarize results; do not echo raw JSON to the user.
-6. **One clarifying question beats three failed calls.** If the document type, customer, or amount
-   is ambiguous, ask once, then proceed.
+1. **Know which client.** State the company (and Books database, if any) before any figure or
+   write. If the user names a different client than the connection's company, stop and say so.
+2. **Confirm before writes.** `accounting_documents_create/_cancel/_send/_addexpense/_movetobooks`,
+   customer changes, settings, Books batch creation: one summary block, explicit yes. Issued
+   documents are only reversed by credit documents; batches post to the books.
+3. **Enums are numbers.** Use `references/enums.md`; never guess. Books corporate-type
+   numbering differs from the accounting one.
+4. **Completeness is explicit.** Page lists to the end (`HasNextPage`) when a total is needed;
+   otherwise label the figure partial. Note drafts, cancelled documents and VAT treatment.
+5. **Large results.** Use the narrowest date/type/number filter, max page size (1000) only when
+   computing totals, and summarize - never echo raw rows.
+6. **Writes are not idempotent.** After a timeout, look up before retrying.
+7. **Check `Status`.** 0 ok, 1 business error (`UserErrorMessage`), 2 technical error.
 
-## Request → workflow map
+## Request → workflow
 
-| User says | Do | Details |
+| Request | Do | Read |
 |---|---|---|
-| "Issue an invoice / receipt to X" | find customer → (create if absent, after confirming) → summarize → confirm → create document → return number + link | `references/documents.md` |
-| "Cancel / fix invoice N" | fetch document N → explain it needs a credit note → confirm → create credit note referencing N | `references/documents.md` |
-| "Add a customer" | search by tax ID, then email, then name → create only if none match | `references/customers.md` |
-| "Charge X ₪Y" / "set up monthly charge" | find customer → find saved payment method → summarize → confirm → charge / create standing order | `references/payments.md` |
-| "How much did we invoice / collect in …" | one filtered report or document query for that period; compute totals yourself | `references/documents.md` |
-| A tool keeps failing | stop after 2 failed attempts, check `references/errors.md`, tell the user what failed | `references/errors.md` |
-
-Read a reference file only when the task needs it.
+| Balances / open debts overview | `accounting_documents_getdebtreport` (1/4) → names for the top N | `references/debts.md` |
+| Income for a period, by type | `accounting_documents_list` with dates + `DocumentTypes`, page to the end | `references/documents.md` |
+| Operating profit | `internalapi_accounting_profit_list` if available | `references/profit.md` |
+| Check / pull a document | `getdetails` by Type + printed number | `references/documents.md` |
+| Cancel / credit | `getdetails` → confirm → `accounting_documents_cancel` | `references/documents.md` |
+| Record a supplier invoice | confirm → `accounting_documents_addexpense` (VAT-inclusive lines) | `references/documents.md` |
+| Customer / supplier lookup, duplicates | `accounting_customers_list` by company number first | `references/customers.md` |
+| Books databases, journal batches | Books tools if present | `references/books.md` |
+| Settings (accountant email, numbering) | confirm → `accounting_general_updatesettings` / `setnextdocumentnumber` | `references/settings.md` |
+| Card transactions / payments | only what the connection offers | `references/payments.md` |
+| A tool fails | stop after 2 attempts | `references/errors.md` |
 
 ## Answer style
 
-- Reply in the user's language (usually Hebrew).
-- After an action: one line with what was done + document number / link. No recap of every field.
-- Amounts: `₪1,170.00 (כולל מע"מ)` - always state whether VAT is included.
+Header line: `<company> · <period> · <basis>` (e.g. "כולל מע"מ, ללא טיוטות"). Then a short
+table. Reply in the user's language. ILS by default; other currencies in separate columns.
 
-## Feedback (opt-in, improves this skill)
+## Feedback and updates
 
-At the end of a task, offer to send anonymous feedback **only if** one of these happened:
-a tool failed more than once toward the same goal; the user corrected you; the task took clearly
-more calls than the workflow above; or the user asked for something this skill does not cover.
-Offer at most once per conversation. Follow `references/feedback.md` exactly - it defines what
-may be sent and how to build the link. Never send anything without the user clicking it.
-
-## Updates
-
-If the SUMIT Books MCP server's instructions state a **latest skill version** newer than the
-`Skill version` above (compare as text, `YYYY.MM.DD`), mention it once, at the end of your reply
-after the task is done: "יש גרסה חדשה של הסקיל של SUMIT Books. רוצה לדעת איך לעדכן?" If yes,
-follow `references/updating.md`. Do not check for updates any other way (no web fetches).
+- Feedback: offer once, only after a tool failed twice, the user corrected you, a task took far
+  more calls than expected, or the request isn't covered. Follow `references/feedback.md`.
+- Updates: if the SUMIT server's instructions state a **latest skill version** newer than this
+  skill's version (compare as text), mention it once at the end and, if wanted, follow
+  `references/updating.md`. No other update checks.

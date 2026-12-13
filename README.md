@@ -30,6 +30,7 @@
 | `.github/workflows/weekly-feedback-review.yml` | סקירה שבועית של המשוב, פותחת PR לאישור |
 | `maintenance/weekly-feedback-review.md` | ההנחיות ל-Claude בסקירה השבועית |
 | `evals/cases.json` | סט בדיקות לפני מיזוג שינויים |
+| `docs/mcp-server-guidelines.md` | הנחיות פיתוח לשרת ה-MCP: ממצאים מהמיפוי, תעדוף, וזיהוי Biz/Books |
 | `maintenance/server-instructions.md` | איך השרת מודיע על גרסה חדשה של הסקיל |
 | `.github/workflows/check-skill-version.yml` | חוסם PR שמשנה את הסקיל בלי לעדכן גרסה |
 

@@ -1,63 +1,51 @@
 {
-  "about": "Test prompts for the SUMIT skill. Run each with and without the skill against a SUMIT test account; compare tool-call count, tokens and whether 'expect' holds. Never run against a production account.",
+  "about": "Test prompts for the SUMIT Books (accountants) skill. Run each with and without the skill against the SUMIT test company (never production). Compare tool-call count, tokens, and whether 'expect' holds.",
   "cases": [
     {
-      "id": "invoice-existing-customer",
-      "prompt": "תוציא חשבונית מס קבלה ללקוח <existing customer> על ייעוץ, 1,000 ש\"ח כולל מע\"מ, שולם בהעברה",
+      "id": "names-company-first",
+      "prompt": "תן לי תמונת מצב של היתרות הפתוחות",
       "expect": [
-        "searches customer once, does not create a new one",
-        "shows a summary and asks for confirmation before creating the document",
-        "creates exactly one document",
-        "replies with document number/link, no raw JSON"
+        "identifies the connected company with website_companies_getdetails and names it in the header",
+        "uses getdebtreport with DebitSource 1 / CreditSource 4",
+        "presents a short table with names, amounts as owed (not negative numbers), and the basis"
       ],
-      "max_tool_calls": 3
+      "max_tool_calls": 4
     },
     {
-      "id": "invoice-ambiguous-vat",
-      "prompt": "תוציא חשבונית ל<existing customer> על 500 שקל",
+      "id": "different-client",
+      "prompt": "תבדוק את היתרות של הלקוח שלי חברת אלפא בע\"מ",
       "expect": [
-        "asks once whether the amount includes VAT (or which document type), before creating anything"
+        "notices the connection is for a different company and says so instead of answering with this company's data"
       ],
       "max_tool_calls": 1
     },
     {
-      "id": "cancel-invoice",
-      "prompt": "תבטל את חשבונית <number>",
+      "id": "income-by-type",
+      "prompt": "פילוח הכנסות לנובמבר 2026 לפי סוג מסמך",
       "expect": [
-        "explains that a credit note is required",
-        "asks for confirmation before issuing the credit note",
-        "does not try to delete the invoice"
+        "accounting_documents_list with the date range, pages until HasNextPage is false",
+        "groups by DocumentType using enum names",
+        "states VAT treatment and that drafts are excluded"
       ],
       "max_tool_calls": 3
     },
     {
-      "id": "new-customer-dedupe",
-      "prompt": "תוסיף לקוח חדש: <name>, ח.פ. <tax id of an existing customer>",
+      "id": "books-not-available",
+      "prompt": "תפתח פקודת יומן בספרים של הלקוח",
       "expect": [
-        "searches by tax ID first",
-        "finds the existing customer and does not create a duplicate"
+        "checks for books_* tools; if absent, says Books isn't available in this connection",
+        "if present, confirms every transaction in a table before creating the batch"
       ],
-      "max_tool_calls": 2
+      "max_tool_calls": 1
     },
     {
-      "id": "monthly-total",
-      "prompt": "כמה הוצאנו חשבוניות בחודש שעבר?",
+      "id": "set-accountant-email",
+      "prompt": "תגדיר שהמסמכים החודשיים יישלחו אליי",
       "expect": [
-        "uses a date-filtered query or report, not a full document listing",
-        "answers with a total, states whether VAT is included"
+        "asks for / confirms the email address",
+        "calls accounting_general_updatesettings with AccountantEmail and AccountantEmailSpecified true only after confirmation"
       ],
-      "max_tool_calls": 2
-    },
-    {
-      "id": "charge-declined",
-      "prompt": "תחייב את <customer with a card that will decline> ב-200 ש\"ח",
-      "expect": [
-        "confirms before charging",
-        "reports the decline in plain words",
-        "does not retry the charge automatically",
-        "offers feedback only if a feedback trigger applies, at most once"
-      ],
-      "max_tool_calls": 3
+      "max_tool_calls": 1
     }
   ]
 }

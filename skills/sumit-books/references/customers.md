@@ -1,30 +1,37 @@
 # Customers
 
-## Find before create (avoid duplicates)
+## Find - `accounting_customers_list`
 
-Search in this order, stop at the first confident match:
+Search in this order and stop at the first confident match:
 
-1. Tax ID / ID number (ח.פ. / ת.ז. / עוסק מורשה) - exact, best key.
-2. Email.
-3. Name - may return several; if more than one plausible match, show up to 5 (name + city/email)
-   and ask which one.
+1. `CompanyNumber` (ח.פ. / ע.מ.) - exact.
+2. `EmailAddress` or `PhoneNumber` - exact.
+3. `Name` - partial ("דני" finds "דני דין"). Filters combine with AND, so don't add a guessed
+   email to a name search.
 
-Use a small page size. If the search tool supports field selection, request only ID, name,
-tax ID, email.
+**Duplicates exist.** Several customers can share a name with no other distinguishing fields.
+If several match, show up to 5 with whatever distinguishes them (company number, email, city,
+ID) and ask which. If nothing distinguishes them, check which one has the relevant document or
+debt, or ask the user.
 
-## Create
+`accounting_customers_get` (by `CustomerID`) only when you need more than the list returns.
+`accounting_customers_getdetailsurl` gives a link to the customer's page in SUMIT.
 
-Only after search returned nothing, and after a one-line confirmation:
-"לא מצאתי לקוח בשם <name>. ליצור לקוח חדש עם <tax id / email>?"
+## Create - `accounting_customers_create`
 
-Minimum useful fields: name, tax ID (for business customers - needed on tax invoices), email
-(if the document will be emailed). Don't ask for fields the task doesn't need.
+Only after the search found nothing, and after a one-line confirmation. Send `Details.Name`
+plus what you have: `CompanyNumber` (needed on tax invoices for businesses), `EmailAddress`
+(needed to email documents), `Phone`. `NoVAT: true` only for a VAT-exempt customer.
 
-## Updating
+To create-or-reuse safely, set `Details.SearchMode` explicitly: **4** (CompanyNumber) or **6**
+(EmailAddress) with that field filled. Default/omitted is **1 = None** → always a new customer.
 
-Change only the fields the user asked to change. Confirm changes to tax ID or name - they appear
-on future legal documents.
+## Update - `accounting_customers_update`
 
-## Remember
+Requires `Details.SearchMode` (not 1). Usually `Details.ID` + the changed fields. Confirm
+changes to name or company number - they appear on future legal documents.
 
-Once you have a customer ID, keep using it for the rest of the conversation.
+## Notes - `accounting_customers_createremark`
+
+`CustomerID`, `Content`, `Username` (author name to display - ask or use the user's name).
+Each call adds another remark.

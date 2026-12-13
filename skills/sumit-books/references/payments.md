@@ -1,27 +1,29 @@
-# Payments, charges and standing orders
+# Payments
 
-Everything here moves real money. Always summarize and get an explicit "yes" first.
+What exists depends on the connection's modules and scopes. Check the tools you actually have.
 
-## One-time charge
+## Recording a payment received (always available with Accounting)
 
-1. Customer ID (see `customers.md`).
-2. Payment method: use a **saved** payment method/token for that customer. Never ask the user to
-   paste full card numbers into the chat; if no saved method exists, tell the user to use a
-   SUMIT payment page/link (if a tool creates one, offer it).
-3. Confirm: customer, amount, currency, VAT included or not, installments (תשלומים), and whether
-   a document (usually tax invoice-receipt) should be issued with the charge.
-4. Charge in one call. Report: success/failure, amount, and document number if one was issued.
+A payment is recorded on a document: `accounting_documents_create` type 1 (invoice-receipt) or
+2 (receipt) with `Payments` - see `documents.md`. This records money already received; it
+charges nothing.
 
-On failure: report the decline reason in plain words. Do **not** retry the charge automatically -
-a retry can double-charge. Ask the user.
+## Card transactions (CreditGuy module)
 
-## Standing order (הוראת קבע / recurring charge)
+- `creditguy_gateway_gettransaction` - one transaction by `ID` or `UniqueIdentifier` (exactly
+  one). Card numbers come back masked; never ask the user for full card details.
+- `creditguy_billing_getstatus` - a billing batch by `BillingIdentifier`. `Finished: true` only
+  means nothing is pending; check the failed counts before saying "everything was charged".
 
-Confirm: customer, amount, frequency, start date, number of charges (or open-ended), payment
-method, and the document type issued on each charge. Then create once.
+## Payments lists (if the connection has them)
 
-To stop or change one: find it by customer, show it, confirm, then cancel/update.
+`billing_payments_get` (one payment ID) and `billing_payments_list` (date range; page by
+advancing the top-level `StartIndex` by 1000). Check each payment's processing result before
+treating it as collected. For "who still owes", use `debts.md`, not payment lists.
 
-## Payment links
+## Charging a card / standing orders
 
-If the customer should pay themselves, prefer generating a payment link over charging directly.
+There is no tool for charging or creating standing orders in this connector. Tell the user to do
+it in SUMIT, or to send the customer a payment link: the `DocumentPaymentURL` returned for an
+invoice, proforma or payment request lets the customer pay on SUMIT's hosted page. Never collect
+card details in chat.
