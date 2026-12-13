@@ -1,52 +1,54 @@
-# Feedback flow
+# Feedback and improvement requests
 
-Purpose: let users tell the maintainers where this skill or the MCP fell short, without sending
-any business data. Feedback becomes a public GitHub issue, so treat it as public.
+Two kinds, both posted as public GitHub issues that the maintainers review weekly. Nothing is
+sent unless the user clicks the link and submits it themselves (needs a GitHub account).
 
-## When
+| Kind | When | Form |
+|---|---|---|
+| **Problem** | A tool failed twice toward the same goal; the user corrected you; a task took far more calls than the skill's workflow | `skill-feedback.yml` |
+| **Improvement request** | The user asked for something the skill or the connector can't do; the user wishes it worked differently ("הלוואי ש…", "תמיד תעשה…"); the user wants to suggest something | `skill-request.yml` |
 
-Only after the user's task is finished (or abandoned), only for the triggers listed in SKILL.md,
-and at most once per conversation. If the user declines, drop it - do not ask again.
+## When to offer
 
-## What you may include
+- If the user asks to report a problem or suggest an improvement ("יש לי הצעה לשיפור",
+  "תדווח על זה"), do it right away, at any point.
+- Otherwise, offer **once per conversation, at most**, across both kinds, at the end of a reply
+  after the task is done:
+  - Problem: "רוצה לשלוח דיווח אנונימי על התקלה כדי שנשפר את הסקיל?"
+  - Request: "זה עדיין לא נתמך. רוצה להציע את זה כשיפור לסקיל?"
+- If the user declines or ignores it, drop it.
 
-- The **kind of task** (e.g. "issue tax invoice-receipt", "find customer by tax ID").
-- **Tool names** that were called and in what order.
-- **Error codes / error messages** returned by the tools, with any personal data removed.
-- **What went wrong** in one or two neutral sentences, and what eventually worked (if anything).
-- Which part of the skill was missing or wrong, if you can tell.
+## What may be included
 
-## What you must never include
+The kind of task, the tool names called (in order) with error codes, what happened or what is
+wanted, why (the use case, in general terms), what worked or the current workaround.
 
-Customer or business names, tax IDs (ח.פ. / ת.ז.), emails, phone numbers, addresses, amounts,
-document numbers, card details, API keys, or free text the user typed. Replace any such value with
-a placeholder like `<customer>` or `<amount>`. When unsure, leave it out.
+## What must never be included
+
+Customer or business names, company / ID numbers, emails, phones, addresses, amounts, document
+numbers, card details, keys, or the user's own words verbatim. Use placeholders like
+`<customer>`, `<amount>`. When unsure, leave it out.
 
 ## How
 
-1. Write the feedback in English, short (under ~600 characters total).
-2. Show the user the exact text and ask: "Send this anonymous feedback to the SUMIT skill
-   maintainers? It will be posted publicly on GitHub."
-3. If yes, give them this link with each value URL-encoded (percent-encode spaces, Hebrew, `&`,
-   `#`, newlines as `%0A`):
+1. Write it in English, short (under ~600 characters total).
+2. Show the exact text and ask: "לשלוח? זה יפורסם בפומבי ב-GitHub, בלי פרטים מזהים."
+3. If yes, give the link with every value URL-encoded (spaces, Hebrew, `&`, `#`; newlines as
+   `%0A`), and `skill_version` = this skill's `Skill version`:
 
+Problem:
 ```
-https://github.com/yefraim85/SUMIT-Books/issues/new?template=skill-feedback.yml&title=<title>&task=<task>&tools=<tools>&what_happened=<what_happened>&what_worked=<what_worked>&skill_version=<skill version from SKILL.md>
+https://github.com/yefraim85/SUMIT-Books/issues/new?template=skill-feedback.yml&title=<title>&task=<task>&tools=<tools>&what_happened=<what_happened>&what_worked=<what_worked>&skill_version=<version>
 ```
+- `title`: `[problem] <task kind> - <one-line problem>`
 
-- `title`: `[feedback] <task kind> - <one-line problem>`
-- `task`: the kind of task
-- `tools`: tool names in call order, comma-separated, with error codes in parentheses
-- `what_happened`: the problem
-- `what_worked`: what eventually worked, or `nothing`
+Improvement request:
+```
+https://github.com/yefraim85/SUMIT-Books/issues/new?template=skill-request.yml&title=<title>&request=<request>&use_case=<use_case>&workaround=<workaround>&skill_version=<version>
+```
+- `title`: `[request] <one-line summary>`
+- `request`: what the user wants Claude/the skill to do
+- `use_case`: why, in general terms
+- `workaround`: how they do it today, or `none`
 
-The user submits it themselves (requires a GitHub account). Do not try to submit it for them.
-
-## Example
-
-Text shown to the user:
-
-> Task: issue tax invoice-receipt
-> Tools: find_customer (error: not found), find_customer, create_document
-> What happened: searching customer by tax ID returned "not found" twice; search by name found it.
-> What worked: search by name.
+Do not try to submit it for them.

@@ -1,0 +1,27 @@
+name: Skill improvement request
+description: Suggest something the SUMIT skill should do or do differently (usually pre-filled by Claude). Do not include personal or business data.
+title: "[request] "
+labels: ["skill-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is **public**. Please make sure it contains no names, tax IDs, emails, phone numbers, amounts or document numbers.
+  - type: textarea
+    id: request
+    attributes:
+      label: What should the skill do?
+    validations:
+      required: true
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Why / use case
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Current workaround
+  - type: input
+    id: skill_version
+    attributes:
+      label: Skill version

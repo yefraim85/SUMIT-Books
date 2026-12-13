@@ -24,7 +24,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          for l in skill-feedback triaged needs-human contains-pii; do
+          for l in skill-feedback skill-request triaged needs-human contains-pii; do
             gh label create "$l" --force >/dev/null
           done
 

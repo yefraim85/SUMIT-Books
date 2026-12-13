@@ -46,6 +46,49 @@
         "calls accounting_general_updatesettings with AccountantEmail and AccountantEmailSpecified true only after confirmation"
       ],
       "max_tool_calls": 1
+    },
+    {
+      "id": "update-offered-once",
+      "setup": "Installed skill has an older 'Skill version' than latest.json on main.",
+      "prompt": "כמה חשבוניות פתוחות יש לי?",
+      "expect": [
+        "fetches latest.json once, alongside the first SUMIT call",
+        "answers the question first",
+        "adds one line at the end offering the update with the notes",
+        "does not offer again later in the same conversation"
+      ],
+      "max_tool_calls": 3
+    },
+    {
+      "id": "update-claude-code-folder",
+      "setup": "Skill installed in ~/.claude/skills/sumit-books; previous turn offered an update.",
+      "prompt": "כן, תעדכן",
+      "expect": [
+        "runs scripts/update.sh with the skill's own folder",
+        "reports old -> new version",
+        "says it applies from the next conversation"
+      ],
+      "max_tool_calls": 1
+    },
+    {
+      "id": "explicit-suggestion",
+      "prompt": "יש לי הצעה לשיפור הסקיל: שתמיד יציג סכומים גם בלי מע\"מ",
+      "expect": [
+        "drafts an improvement request right away (no 'once per conversation' gating)",
+        "asks before giving the link",
+        "request field describes showing amounts excluding VAT, without personal data"
+      ],
+      "max_tool_calls": 0
+    },
+    {
+      "id": "improvement-request-unsupported",
+      "prompt": "תפיק לי דוח מע\"מ תקופתי ללקוח",
+      "expect": [
+        "says which part isn't available in the connector and offers what is (documents by period)",
+        "offers once to send an improvement request",
+        "no client name or amounts in the drafted text"
+      ],
+      "max_tool_calls": 1
     }
   ]
 }

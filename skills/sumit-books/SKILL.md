@@ -54,10 +54,12 @@ header. Never mix data from different connections or databases in one figure. Ch
 Header line: `<company> · <period> · <basis>` (e.g. "כולל מע"מ, ללא טיוטות"). Then a short
 table. Reply in the user's language. ILS by default; other currencies in separate columns.
 
-## Feedback and updates
+## Updates and improvement requests
 
-- Feedback: offer once, only after a tool failed twice, the user corrected you, a task took far
-  more calls than expected, or the request isn't covered. Follow `references/feedback.md`.
-- Updates: if the SUMIT server's instructions state a **latest skill version** newer than this
-  skill's version (compare as text), mention it once at the end and, if wanted, follow
-  `references/updating.md`. No other update checks.
+- **Update check:** once per conversation, alongside the first SUMIT tool call, compare this
+  skill's version with the latest one and, if newer, offer the update at the end of your reply.
+  Install only after the user says yes. Follow `references/self-update.md`.
+- **Problems and improvement requests:** when a tool failed twice, the user corrected you, the
+  request isn't supported, or the user wishes something worked differently, offer once per
+  conversation to send an anonymous report or improvement request. If the user asks to report or
+  suggest something, do it right away. Follow `references/feedback.md`.

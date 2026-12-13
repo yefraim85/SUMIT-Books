@@ -1,6 +1,6 @@
-name: Skill feedback
+name: Skill problem report
 description: Anonymous feedback about the SUMIT skill / MCP (usually pre-filled by Claude). Do not include personal or business data.
-title: "[feedback] "
+title: "[problem] "
 labels: ["skill-feedback"]
 body:
   - type: markdown

@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "skills/**"
+      - "latest.json"
 
 jobs:
   check:
@@ -21,4 +22,8 @@ jobs:
           if [ -z "$new" ]; then echo "::error file=$f::Missing 'Skill version:' line"; exit 1; fi
           if [ -n "$old" ] && [[ ! "$new" > "$old" ]]; then
             echo "::error file=$f::Bump 'Skill version:' (YYYY.MM.DD) - users are told to update based on it"; exit 1
+          fi
+          latest=$(python3 -c "import json;print(json.load(open('latest.json'))['version'])")
+          if [ "$latest" != "$new" ]; then
+            echo "::error file=latest.json::latest.json version ($latest) must equal SKILL.md ($new) - installed skills compare against it"; exit 1
           fi

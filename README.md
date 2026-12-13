@@ -16,9 +16,11 @@
 
 צריך גם את ה-connector של SUMIT Books מחובר ומאומת.
 
-## משוב
+## עדכונים, משוב ובקשות לשיפור
 
-כשמשהו לא עובד כמו שצריך, Claude יציע לשלוח משוב אנונימי. המשוב נפתח כ-Issue ציבורי ברפו הזה, בלי שמות, סכומים או מספרים מזהים. אפשר גם לפתוח Issue ידנית: [Skill feedback](https://github.com/yefraim85/SUMIT-Books/issues/new?template=skill-feedback.yml).
+- **עדכונים:** פעם בשיחה הסקיל בודק אם יש גרסה חדשה (קובץ קטן, `latest.json`) ומציע לעדכן. העדכון מתבצע רק באישורך: ב-Claude Code אוטומטית, ב-claude.ai Claude מכין קובץ להעלאה.
+- **דיווח על תקלה או בקשה לשיפור:** כשמשהו לא עבד או לא נתמך, Claude יציע פעם אחת לשלוח דיווח אנונימי או בקשה לשיפור. אפשר גם פשוט לכתוב לו "יש לי הצעה לשיפור הסקיל". הכל נפתח כ-Issue ציבורי ברפו הזה, בלי שמות, סכומים או מספרים מזהים, ורק אחרי שלחצת שליחה.
+- ידנית: [דיווח על תקלה](https://github.com/yefraim85/SUMIT-Books/issues/new?template=skill-feedback.yml) · [בקשה לשיפור](https://github.com/yefraim85/SUMIT-Books/issues/new?template=skill-request.yml)
 
 ## מבנה
 
@@ -26,7 +28,9 @@
 |---|---|
 | `skills/sumit-books/SKILL.md` | הסקיל: כללים ומפת תהליכים |
 | `skills/sumit-books/references/` | פירוט לפי נושא, נטען רק כשצריך |
-| `.github/ISSUE_TEMPLATE/skill-feedback.yml` | טופס המשוב |
+| `.github/ISSUE_TEMPLATE/` | טפסי דיווח תקלה ובקשה לשיפור |
+| `latest.json` | הגרסה העדכנית והערות שינוי, שהסקיל המותקן משווה אליהן |
+| `skills/sumit-books/scripts/update.sh` | עדכון עצמי של תיקיית הסקיל |
 | `.github/workflows/weekly-feedback-review.yml` | סקירה שבועית של המשוב, פותחת PR לאישור |
 | `maintenance/weekly-feedback-review.md` | ההנחיות ל-Claude בסקירה השבועית |
 | `evals/cases.json` | סט בדיקות לפני מיזוג שינויים |
